@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדר המסחר</title>
+<meta name="claude:search" content="A Hebrew trading room page: an illustrated evening office where five agents (head, news, odds, risk, skeptic) sit at desks under a wall screen of stocks. Shows what each agent said, the decision per stock, and simulated odds as bars. A day-trading dashboard, snapshot of one run, plans only, no orders.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap">
+<style>
+:root{--bg:#2b1430;--wall:#4a2150;--floor:#1f0d24;--ink:#fff1e3;--dim:#d3b3cf;--stop:#ff7d5c;--goal:#6fd6c6;--sun:#ffc95e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--wall);padding-top:24px}
+h1{font-size:clamp(32px,7vw,50px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+header p{margin:0 0 20px;color:#f1d9ea;max-width:60ch}
+#scene{display:block;width:100%;height:auto;max-width:1080px;margin:auto}
+#wall{max-width:760px;margin:0 auto;background:#1b0b20;border:6px solid #14071a;border-radius:10px 10px 0 0;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+#wall a{display:block;text-decoration:none;color:var(--ink);background:#3a1a40;border-radius:6px;padding:8px 10px;min-height:44px;line-height:1.25}
+#wall b{display:block;text-align:right;font-weight:800;font-size:18px}
+#wall span{font-size:14px;color:var(--dim)}
+#wall .plan{background:var(--goal);color:#10302b}
+#wall .wait{background:var(--sun);color:#3a2600}
+#wall .plan span,#wall .wait span{color:inherit}
+main section{padding-block:36px}
+h2{font-size:26px;line-height:1.15;font-weight:800;margin:0 0 18px}
+#team{list-style:none;margin:0;padding:0;display:grid;gap:18px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#team li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}
+#team svg{width:64px;height:76px;background:var(--wall);border-radius:8px}
+#team h3{margin:0;font-size:18px;font-weight:800}
+#team p{margin:2px 0 0}
+#team small{font-size:14px;color:var(--dim)}
+#stocks{background:var(--floor)}
+article{padding-block:20px;border-top:2px solid #45244b;scroll-margin-top:12px}
+article:first-of-type{border-top:0;padding-top:0}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.top h3{font-size:26px;font-weight:800;margin:0;line-height:1.1}
+.top strong{margin-inline-start:auto;font-weight:800;color:var(--stop)}
+.top .plan{color:var(--goal)}
+.top .wait{color:var(--sun)}
+.bar{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:12px 0 6px;background:#6a4a70}
+.bar i{display:block}
+.g{background:var(--goal)}
+.s{background:var(--stop)}
+.key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:14px}
+.kg{color:var(--goal)}
+.ks{color:var(--stop)}
+.kn{color:var(--dim)}
+article p{margin:10px 0 0;max-width:68ch}
+article .num{color:var(--dim);font-size:15px}
+bdi{white-space:nowrap}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+footer{color:var(--dim);font-size:15px}
+footer p{margin:0 0 8px;max-width:68ch}
+footer p:first-child{padding-top:28px}
+footer p:last-child{padding-bottom:40px}
+</style></head><body>
+<header><div class="in"><h1 id="head">חדר המסחר</h1><p id="sub">טוען את תוצאות החדר…</p><div id="wall"></div></div>
+<svg id="scene" viewBox="0 0 540 150" role="img" aria-label="חמישה סוכנים ליד שולחנות בחדר המסחר"></svg></header>
+<main>
+<section class="in"><h2>מה כל אחד אמר</h2><ul id="team"></ul></section>
+<section id="stocks"><div class="in"><h2>החלטה לכל מניה</h2><div id="list"></div></div></section>
+</main>
+<footer class="in"><p id="when"></p>
+<p>הפסים מראים מה קרה קודם ב-10,000 הדמיות שנבנו מ-60 הימים האחרונים. זו לא תחזית. המחירים חינמיים ועלולים להגיע באיחור.</p>
+<p>החדר מכין תוכניות בלבד, ושום הוראה לא נשלחת לברוקר. זה לא ייעוץ פיננסי.</p></footer>
+<script>{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const R = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+// skin, hair, shirt
+const look = {
+  head: ['#f0b48a', '#2a1b17', '#fff1e3'], news: ['#c98a62', '#7a2f1d', '#ffc95e'],
+  quant: ['#f4c7a3', '#e2a13a', '#6fd6c6'], risk: ['#8d5a3c', '#1c1213', '#ff7d5c'],
+  skeptic: ['#eab896', '#b9b2c4', '#a98be0']
+};
+const prop = {
+  head: R(23, 33, 4, 3, '#d9402a') + R(24, 36, 2, 10, '#d9402a'),
+  news: R(30, 36, 15, 12, '#fff') + R(32, 38, 11, 2, '#555') + R(32, 42, 7, 1, '#999') + R(32, 44, 9, 1, '#999'),
+  quant: R(33, 44, 3, 5, '#fff1e3') + R(37, 40, 3, 9, '#fff1e3') + R(41, 35, 3, 14, '#fff1e3'),
+  risk: R(31, 34, 14, 9, '#ffe2d6') + R(33, 43, 10, 3, '#ffe2d6') + R(36, 46, 4, 3, '#ffe2d6') + R(37, 36, 2, 6, '#d9402a') + R(37, 43, 2, 2, '#d9402a'),
+  skeptic: R(16, 18, 7, 6, '#2a1b17') + R(27, 18, 7, 6, '#2a1b17') + R(23, 20, 4, 1, '#2a1b17') + R(18, 20, 3, 2, '#fff') + R(29, 20, 3, 2, '#fff')
+};
+const who = id => {
+  const [k, h, c] = look[id];
+  return R(13, 9, 24, 20, k) + R(33, 9, 4, 20, '#0002') + R(11, 5, 28, 7, h) + R(11, 12, 3, 7, h)
+    + (id === 'skeptic' ? '' : R(18, 18, 3, 4, '#24130f') + R(29, 18, 3, 4, '#24130f'))
+    + R(22, 25, 6, 1, '#24130f') + R(21, 29, 8, 3, k) + R(9, 32, 32, 24, c) + R(35, 32, 6, 24, '#0002') + R(8, 48, 5, 6, k) + prop[id];
+};
+const desk = {news: 'חדשות', quant: 'סיכויים', head: 'ראש החדר', risk: 'סיכונים', skeptic: 'ספקן'};
+$('scene').innerHTML = R(0, 118, 540, 32, '#1f0d24') + Object.keys(desk).map((id, i) => {
+  const x = 20 + i * 102;
+  return `<g transform="translate(${x + 16} 14) scale(1.3)" shape-rendering="crispEdges">${who(id)}</g>`
+    + `<g shape-rendering="crispEdges">${R(x, 82, 94, 9, '#c98058') + R(x, 91, 94, 42, '#8f5138') + R(x + 80, 91, 14, 42, '#7a432e') + R(x + 6, 133, 84, 4, '#14071a')}</g>`
+    + `<text x="${x + 40}" y="117" text-anchor="middle" fill="#fff1e3" font-size="16" font-weight="500" font-family="Rubik,Arial">${desk[id]}</text>`;
+}).join('');
+const word = {plan: 'תוכנית מוכנה', wait: 'להמתין', drop: 'לוותר'};
+const m = n => `<bdi dir="ltr">$${esc(n)}</bdi>`;
+const stock = s => `<article id="s-${esc(s.symbol)}">
+<div class="top"><h3 dir="ltr">${esc(s.symbol)}</h3><span>${m(s.price)}</span><strong class="${esc(s.decision)}">${word[s.decision] || ''}</strong></div>
+<div class="bar"><i class="g" style="width:${+s.target_first}%"></i><i style="width:${+s.neither}%"></i><i class="s" style="width:${+s.stop_first}%"></i></div>
+<div class="key"><span class="kg">יעד קודם ${+s.target_first}%</span><span class="kn">אף אחד ${+s.neither}%</span><span class="ks">סטופ קודם ${+s.stop_first}%</span></div>
+<p>${esc(s.why)}</p>
+<p class="num">כניסה ${m(s.entry)} · סטופ ${m(s.stop)} · יעד ${m(s.target)} · ${+s.shares} מניות · הפסד בסטופ ${m(s.loss)}</p></article>`;
+fetch('room.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  $('head').textContent = d.headline;
+  $('sub').textContent = d.summary;
+  $('when').textContent = d.when;
+  $('wall').innerHTML = d.stocks.map(s => `<a class="${esc(s.decision)}" href="#s-${esc(s.symbol)}"><b dir="ltr">${esc(s.symbol)}</b><span>${word[s.decision] || ''}</span></a>`).join('');
+  $('team').innerHTML = d.team.map(t => `<li><svg viewBox="0 0 50 58" shape-rendering="crispEdges" aria-hidden="true">${who(t.id)}</svg><div><h3>${esc(t.name)}</h3><small>${esc(t.job)}</small><p>${esc(t.says)}</p></div></li>`).join('');
+  $('list').innerHTML = d.stocks.map(stock).join('');
+}).catch(() => { $('sub').textContent = 'לא הצלחתי לטעון את תוצאות החדר. כדאי לרענן את העמוד.'; });
+}</script></body></html>

@@ -50,6 +50,18 @@ Work from the project folder that holds `trader/`.
    target, shares, loss at the stop and flat-by time. Say the quote time, that
    quotes can lag, and that nothing was placed.
 
+9. **Page.** When the user asks to see the room or update its page:
+   - Write `words.json` (format in `page.py`) in the project folder, in Hebrew:
+     what each agent actually said, and the decision and reason per stock. If the
+     skeptic did not run, say that. Then run, from the project folder,
+     `python3 ${CLAUDE_SKILL_DIR}/page.py --words words.json --out room-page`.
+   - Look for the user's own artifact titled "חדר המסחר" (list_artifacts, query
+     "חדר המסחר"). If it exists, publish `room-page/room.json` to it as `room.json`
+     with its slug and live version, so the link stays the same. If not, publish
+     `index.html` and `room.json` as a new artifact with that title.
+   - The page is a snapshot. Never call it live. Never put the results, the budget
+     or the page link in a public repository.
+
 ## Limits
 
 - The room never runs trader-broker. If the user wants to place a plan, that is a
