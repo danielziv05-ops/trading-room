@@ -3,6 +3,8 @@
 
   room.py run --symbols KMI,GILD      the stocks you name
   room.py run --top 4                 newest scanner hits still above their level
+  room.py wide --small                every breakout in the last scan plus small.txt,
+                                      then the few whose odds do not lean to the stop
   room.py show                        the last board
 
 Run it from the project folder (the one that holds trader/). Every stock gets its
@@ -12,7 +14,8 @@ Reads and calculates only: it never runs trader-broker and never places an order
 import argparse, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
-SKILLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+SKILLS = os.path.dirname(HERE)
 ROOM = os.path.join("trader", "room")
 TICKER = re.compile(r"^[A-Z]{1,5}([.-][A-Z])?$")
 
@@ -103,18 +106,66 @@ def analyse(sym, stop, target):
     code, txt, err = tool(home, "trader-risk", "check.py")
     out["risk"] = (txt + "\n" + err).strip()
     out["status"] = "within_limits" if code == 0 else "blocked"
+    if out["replay"].startswith("FAILED") and code == 0:
+        out.update(status="no_simulation", reason="the odds could not be checked, so it cannot be a plan")
     return out
 
 
-def newest_hits(top):
-    """Newest breakouts first, cheap enough for one share, still above their level."""
+def affordable():
+    """The last scan and its hits that cost less than one position."""
     w = load(os.path.join("trader", "watchlist.json")) or {}
     if w.get("mode") != "orb" or not w.get("hits"):
         sys.exit("room.py: no opening-range scan in trader/watchlist.json. Run trader-scanner orb first.")
     c = load(os.path.join("trader", "config.json")) or {}
     cap = min(c.get("max_order_usd") or 1e9,
               (c.get("budget") or 1e9) * (c.get("max_position_pct") or 100) / 100)
-    hits = [h for h in w["hits"] if h["price"] <= cap][-20:][::-1]
+    return w, [h for h in w["hits"] if h["price"] <= cap and TICKER.match(h["symbol"])], cap
+
+
+def wide(small, stop, target):
+    """Plan and simulate every affordable breakout; print the few worth the agents' time."""
+    w, hits, cap = affordable()
+    syms = [h["symbol"] for h in hits]
+    if small:
+        with open(os.path.join(HERE, "small.txt"), encoding="utf-8") as fh:
+            syms += fh.read().split()
+    syms = list(dict.fromkeys(syms))
+    with ThreadPoolExecutor(6) as pool:
+        rows = list(pool.map(lambda s: analyse(s, stop, target), syms))
+    rows = [r for r in rows if r.get("price", 0) <= cap]
+    os.makedirs(ROOM, exist_ok=True)
+    with open(os.path.join(ROOM, "wide.json"), "w", encoding="utf-8") as fh:
+        json.dump({"as_of": w.get("as_of"), "stocks": rows}, fh)
+    count, keep = {}, []
+    for r in rows:
+        count[r["status"]] = count.get(r["status"], 0) + 1
+        if r["status"] != "within_limits":
+            continue
+        toward = re.search(r"^(Leans|Strongly) toward the stop", r["replay"], re.M)
+        avg = re.search(r"Average R: ([+-][\d.]+)", r["replay"])
+        if toward or not avg:
+            count["odds toward the stop"] = count.get("odds toward the stop", 0) + 1
+        else:
+            keep.append((float(avg.group(1)), r))
+    keep.sort(key=lambda x: -x[0])
+    print("Scan of %s: %d hits, %d affordable (up to $%.0f a share), %d stocks analysed with the extras."
+          % (w.get("as_of"), len(w["hits"]), len(hits), cap, len(syms)))
+    print("Results: " + ", ".join("%s %d" % kv for kv in sorted(count.items())))
+    for avg, r in keep:
+        p = r["plan"]
+        print("%-5s price %.2f  breakout %s  average R %+.3f  stop %.2f%% away" % (
+            r["symbol"], r["price"], r["breakout"], avg, p["risk_per_share"] / p["entry"] * 100))
+    if keep:
+        print("Next: room.py run --symbols " + ",".join(r["symbol"] for _, r in keep[:8]))
+        print("These are the best of many, so some look good by luck alone. Tell the odds analyst and the skeptic.")
+    else:
+        print("No stock whose odds do not lean to the stop. That is a normal answer.")
+
+
+def newest_hits(top):
+    """Newest breakouts first, still above their level."""
+    w, hits, _ = affordable()
+    hits = hits[-20:][::-1]
     os.makedirs(ROOM, exist_ok=True)
     tmp = os.path.join("room", "quotes.json")
     path = os.path.join("trader", tmp)
@@ -151,6 +202,10 @@ def main():
     r.add_argument("--top", type=int, default=4)
     r.add_argument("--stop", default="or-mid")
     r.add_argument("--target", default="2R")
+    d = sub.add_parser("wide")
+    d.add_argument("--small", action="store_true", help="also check the tickers in small.txt")
+    d.add_argument("--stop", default="or-mid")
+    d.add_argument("--target", default="2R")
     sub.add_parser("show")
     a = ap.parse_args()
     path = os.path.join(ROOM, "board.json")
@@ -161,6 +216,8 @@ def main():
         return show(b)
     if not os.path.exists(os.path.join("trader", "config.json")):
         sys.exit("room.py: no trader/config.json. Set the budget first with trader-budget.")
+    if a.cmd == "wide":
+        return wide(a.small, a.stop, a.target)
     syms = [s.strip().upper() for s in a.symbols.split(",") if s.strip()] if a.symbols else newest_hits(a.top)
     bad = [s for s in syms if not TICKER.match(s)]
     if bad:

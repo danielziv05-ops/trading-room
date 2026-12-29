@@ -2,41 +2,48 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>חדר המסחר</title>
-<meta name="claude:search" content="A Hebrew trading room page: an illustrated evening office where five agents (head, news, odds, risk, skeptic) sit at desks under a wall screen of stocks. Shows what each agent said, the decision per stock, and simulated odds as bars. A day-trading dashboard, snapshot of one run, plans only, no orders.">
+<meta name="claude:search" content="A Hebrew 3D trading room: a high-floor office with sea-view windows, coloured desks with chart screens and five agents around a round hologram table. Turn the room by dragging, switch between sunrise, day, sunset and night, tap an agent to read what it said. Below are the decision, simulated odds and plan numbers per stock. A command center or virtual office dashboard, snapshot of one run, no orders.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap">
 <style>
-:root{--bg:#2b1430;--wall:#4a2150;--floor:#1f0d24;--ink:#fff1e3;--dim:#d3b3cf;--stop:#ff7d5c;--goal:#6fd6c6;--sun:#ffc95e}
+:root{--bg:#14110f;--deep:#0c0a09;--ink:#fbf3e8;--dim:#c4b5a3;--wood:#e2bd8b;--stop:#ff8265;--goal:#63d3c0;--sun:#ffd06b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
-.in{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
-header{background:var(--wall);padding-top:24px}
-h1{font-size:clamp(32px,7vw,50px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
-header p{margin:0 0 20px;color:#f1d9ea;max-width:60ch}
-#scene{display:block;width:100%;height:auto;max-width:1080px;margin:auto}
-#wall{max-width:760px;margin:0 auto;background:#1b0b20;border:6px solid #14071a;border-radius:10px 10px 0 0;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
-#wall a{display:block;text-decoration:none;color:var(--ink);background:#3a1a40;border-radius:6px;padding:8px 10px;min-height:44px;line-height:1.25}
-#wall b{display:block;text-align:right;font-weight:800;font-size:18px}
-#wall span{font-size:14px;color:var(--dim)}
-#wall .plan{background:var(--goal);color:#10302b}
-#wall .wait{background:var(--sun);color:#3a2600}
-#wall .plan span,#wall .wait span{color:inherit}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
+header{padding-block:20px 14px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:800;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--dim);max-width:64ch}
+#room{position:relative;height:clamp(430px,66vh,720px);background:#a9cbe0;overflow:hidden}
+#room canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+#tags button{position:absolute;left:0;top:0;pointer-events:auto;direction:rtl;font:inherit;line-height:1.2;text-align:center;color:#191512;background:#fffdf9;border:3px solid var(--c);border-radius:12px;padding:5px 11px;min-height:44px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px #0005}
+#tags b{display:block;font-size:15px;font-weight:800}
+#tags span{font-size:13px;color:#4c423a}
+#tags button.head,#tags button[aria-pressed=true]{background:#14110f;color:#fff}
+#tags button.head span,#tags button[aria-pressed=true] span{color:#e5d8c8}
+#sky{position:absolute;inset-inline-start:12px;top:12px;display:flex;gap:4px;background:#14110fd9;border-radius:24px;padding:4px}
+#sky button{font:500 14px Rubik,Arial,sans-serif;color:var(--ink);background:none;border:0;border-radius:20px;min-height:44px;padding:0 13px;cursor:pointer}
+#sky button[aria-pressed=true]{background:var(--wood);color:#2a1c0c}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#say{background:var(--deep);border-top:4px solid var(--c,#e2bd8b);padding-block:16px;min-height:112px}
+#say b{font-size:18px;font-weight:800}
+#say small{color:var(--dim);font-size:14px;margin-inline-start:8px}
+#say p{margin:4px 0 0;max-width:72ch}
 main section{padding-block:36px}
 h2{font-size:26px;line-height:1.15;font-weight:800;margin:0 0 18px}
-#team{list-style:none;margin:0;padding:0;display:grid;gap:18px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-#team li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}
-#team svg{width:64px;height:76px;background:var(--wall);border-radius:8px}
-#team h3{margin:0;font-size:18px;font-weight:800}
-#team p{margin:2px 0 0}
+#team{list-style:none;margin:0;padding:0;display:grid;gap:20px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#team h3{margin:0;font-size:18px;font-weight:800;display:flex;gap:10px;align-items:center}
+#team i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+#team p{margin:4px 0 0}
 #team small{font-size:14px;color:var(--dim)}
-#stocks{background:var(--floor)}
-article{padding-block:20px;border-top:2px solid #45244b;scroll-margin-top:12px}
-article:first-of-type{border-top:0;padding-top:0}
+#stocks{background:var(--deep)}
+#list{display:grid;gap:32px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+article{scroll-margin-top:12px}
 .top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
 .top h3{font-size:26px;font-weight:800;margin:0;line-height:1.1}
 .top strong{margin-inline-start:auto;font-weight:800;color:var(--stop)}
 .top .plan{color:var(--goal)}
 .top .wait{color:var(--sun)}
-.bar{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:12px 0 6px;background:#6a4a70}
+.bar{display:flex;height:20px;border-radius:5px;overflow:hidden;margin:12px 0 6px;background:#57493d}
 .bar i{display:block}
 .g{background:var(--goal)}
 .s{background:var(--stop)}
@@ -47,51 +54,30 @@ article:first-of-type{border-top:0;padding-top:0}
 article p{margin:10px 0 0;max-width:68ch}
 article .num{color:var(--dim);font-size:15px}
 bdi{white-space:nowrap}
-a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 footer{color:var(--dim);font-size:15px}
-footer p{margin:0 0 8px;max-width:68ch}
+footer p{margin:0 0 8px;max-width:72ch}
 footer p:first-child{padding-top:28px}
 footer p:last-child{padding-bottom:40px}
+@media(max-width:600px){#sky{top:auto;bottom:10px}#room{height:clamp(400px,54vh,500px)}#tags button{padding:4px 8px;border-width:2px}#tags b{font-size:14px}#sky button{padding:0 11px}}
 </style></head><body>
-<header><div class="in"><h1 id="head">חדר המסחר</h1><p id="sub">טוען את תוצאות החדר…</p><div id="wall"></div></div>
-<svg id="scene" viewBox="0 0 540 150" role="img" aria-label="חמישה סוכנים ליד שולחנות בחדר המסחר"></svg></header>
+<header class="in"><h1 id="head">חדר המסחר</h1><p id="sub">טוען את תוצאות החדר…</p></header>
+<div id="room" role="group" aria-label="חדר המסחר בתלת-ממד"><div id="tags"></div>
+<div id="sky" role="group" aria-label="שעה ביום"><button id="t-dawn" aria-pressed="false">זריחה</button><button id="t-day" aria-pressed="false">יום</button><button id="t-dusk" aria-pressed="false">שקיעה</button><button id="t-night" aria-pressed="false">לילה</button></div></div>
+<div id="say" aria-live="polite"><div class="in"><b id="s-name"></b><small id="s-job"></small><p id="s-text"></p></div></div>
 <main>
 <section class="in"><h2>מה כל אחד אמר</h2><ul id="team"></ul></section>
 <section id="stocks"><div class="in"><h2>החלטה לכל מניה</h2><div id="list"></div></div></section>
 </main>
 <footer class="in"><p id="when"></p>
-<p>הפסים מראים מה קרה קודם ב-10,000 הדמיות שנבנו מ-60 הימים האחרונים. זו לא תחזית. המחירים חינמיים ועלולים להגיע באיחור.</p>
+<p>גוררים את החדר לצדדים כדי לסובב אותו, ולוחצים על סוכן כדי לקרוא מה אמר. העמודות מעל השולחן מראות לכל מניה מה הגיע קודם: יעד בטורקיז, סטופ בכתום.</p>
+<p>האחוזים מבוססים על 10,000 הדמיות שנבנו מ-60 הימים האחרונים. זו לא תחזית. המחירים חינמיים ועלולים להגיע באיחור.</p>
 <p>החדר מכין תוכניות בלבד, ושום הוראה לא נשלחת לברוקר. זה לא ייעוץ פיננסי.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const R = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-// skin, hair, shirt
-const look = {
-  head: ['#f0b48a', '#2a1b17', '#fff1e3'], news: ['#c98a62', '#7a2f1d', '#ffc95e'],
-  quant: ['#f4c7a3', '#e2a13a', '#6fd6c6'], risk: ['#8d5a3c', '#1c1213', '#ff7d5c'],
-  skeptic: ['#eab896', '#b9b2c4', '#a98be0']
-};
-const prop = {
-  head: R(23, 33, 4, 3, '#d9402a') + R(24, 36, 2, 10, '#d9402a'),
-  news: R(30, 36, 15, 12, '#fff') + R(32, 38, 11, 2, '#555') + R(32, 42, 7, 1, '#999') + R(32, 44, 9, 1, '#999'),
-  quant: R(33, 44, 3, 5, '#fff1e3') + R(37, 40, 3, 9, '#fff1e3') + R(41, 35, 3, 14, '#fff1e3'),
-  risk: R(31, 34, 14, 9, '#ffe2d6') + R(33, 43, 10, 3, '#ffe2d6') + R(36, 46, 4, 3, '#ffe2d6') + R(37, 36, 2, 6, '#d9402a') + R(37, 43, 2, 2, '#d9402a'),
-  skeptic: R(16, 18, 7, 6, '#2a1b17') + R(27, 18, 7, 6, '#2a1b17') + R(23, 20, 4, 1, '#2a1b17') + R(18, 20, 3, 2, '#fff') + R(29, 20, 3, 2, '#fff')
-};
-const who = id => {
-  const [k, h, c] = look[id];
-  return R(13, 9, 24, 20, k) + R(33, 9, 4, 20, '#0002') + R(11, 5, 28, 7, h) + R(11, 12, 3, 7, h)
-    + (id === 'skeptic' ? '' : R(18, 18, 3, 4, '#24130f') + R(29, 18, 3, 4, '#24130f'))
-    + R(22, 25, 6, 1, '#24130f') + R(21, 29, 8, 3, k) + R(9, 32, 32, 24, c) + R(35, 32, 6, 24, '#0002') + R(8, 48, 5, 6, k) + prop[id];
-};
-const desk = {news: 'חדשות', quant: 'סיכויים', head: 'ראש החדר', risk: 'סיכונים', skeptic: 'ספקן'};
-$('scene').innerHTML = R(0, 118, 540, 32, '#1f0d24') + Object.keys(desk).map((id, i) => {
-  const x = 20 + i * 102;
-  return `<g transform="translate(${x + 16} 14) scale(1.3)" shape-rendering="crispEdges">${who(id)}</g>`
-    + `<g shape-rendering="crispEdges">${R(x, 82, 94, 9, '#c98058') + R(x, 91, 94, 42, '#8f5138') + R(x + 80, 91, 14, 42, '#7a432e') + R(x + 6, 133, 84, 4, '#14071a')}</g>`
-    + `<text x="${x + 40}" y="117" text-anchor="middle" fill="#fff1e3" font-size="16" font-weight="500" font-family="Rubik,Arial">${desk[id]}</text>`;
-}).join('');
+const hue = {head: '#e2bd8b', news: '#2f86ea', quant: '#5f9f22', risk: '#ea7420', skeptic: '#db2a86'};
+const short = {head: 'ראש החדר', news: 'חדשות', quant: 'סיכויים', risk: 'סיכונים', skeptic: 'ספקן'};
 const word = {plan: 'תוכנית מוכנה', wait: 'להמתין', drop: 'לוותר'};
 const m = n => `<bdi dir="ltr">$${esc(n)}</bdi>`;
 const stock = s => `<article id="s-${esc(s.symbol)}">
@@ -100,12 +86,243 @@ const stock = s => `<article id="s-${esc(s.symbol)}">
 <div class="key"><span class="kg">יעד קודם ${+s.target_first}%</span><span class="kn">אף אחד ${+s.neither}%</span><span class="ks">סטופ קודם ${+s.stop_first}%</span></div>
 <p>${esc(s.why)}</p>
 <p class="num">כניסה ${m(s.entry)} · סטופ ${m(s.stop)} · יעד ${m(s.target)} · ${+s.shares} מניות · הפסד בסטופ ${m(s.loss)}</p></article>`;
-fetch('room.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
-  $('head').textContent = d.headline;
-  $('sub').textContent = d.summary;
-  $('when').textContent = d.when;
-  $('wall').innerHTML = d.stocks.map(s => `<a class="${esc(s.decision)}" href="#s-${esc(s.symbol)}"><b dir="ltr">${esc(s.symbol)}</b><span>${word[s.decision] || ''}</span></a>`).join('');
-  $('team').innerHTML = d.team.map(t => `<li><svg viewBox="0 0 50 58" shape-rendering="crispEdges" aria-hidden="true">${who(t.id)}</svg><div><h3>${esc(t.name)}</h3><small>${esc(t.job)}</small><p>${esc(t.says)}</p></div></li>`).join('');
+
+let team = [];
+const pick = id => {
+  const t = team.find(x => x.id === id);
+  if (!t) return;
+  $('s-name').textContent = t.name; $('s-job').textContent = t.job; $('s-text').textContent = t.says;
+  $('say').style.setProperty('--c', hue[id]);
+  for (const b of $('tags').children) b.setAttribute('aria-pressed', b.dataset.id === id);
+};
+
+function build(data) {
+  const T = THREE, box = $('room'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gl = new T.WebGLRenderer({antialias: true});
+  gl.setPixelRatio(Math.min(devicePixelRatio, 2));
+  gl.outputEncoding = T.sRGBEncoding;
+  gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
+  box.prepend(gl.domElement);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .5, 300);
+  const lin = c => new T.Color(c).convertSRGBToLinear();
+  const mat = (c, o) => new T.MeshStandardMaterial({color: lin(c), roughness: .8, ...o});
+  const add = (p, g, mt, x, y, z, shade = true) => {
+    const o = new T.Mesh(g, mt); o.position.set(x, y, z); o.castShadow = shade; o.receiveShadow = true; p.add(o); return o;
+  };
+  const B = (w, h, d) => new T.BoxGeometry(w, h, d), C = (a, b, h, n = 24) => new T.CylinderGeometry(a, b, h, n);
+  const paint = (w, h, draw) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+  };
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  // Floor, back wall, windows
+  const planks = paint(1024, 1024, (g, w, h) => {
+    for (let x = 0; x < 16; x++) for (let y = -1; y < 5; y++) {
+      const v = rnd() * 16; g.fillStyle = `rgb(${222 + v},${196 + v},${160 + v})`;
+      g.fillRect(x * 64, y * 256 + (x % 3) * 85, 63, 255);
+    }
+  });
+  planks.wrapS = planks.wrapT = T.RepeatWrapping; planks.repeat.set(2.4, 2.6);
+  add(scene, B(24, .3, 27), new T.MeshStandardMaterial({map: planks, roughness: .65}), 0, -.15, 5, false);
+  const frame = mat('#1e1c1c'), wall = mat('#d9d4cc'), glass = new T.MeshStandardMaterial({color: '#cfe8f5', transparent: true, opacity: .13, roughness: .1});
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 5; i++) add(scene, B(.13, 6.4, .16), frame, s * (2 + i * 2.5), 3.2, -7.4);
+    for (const y of [.1, 4.4, 6.35]) add(scene, B(10.1, .12, .16), frame, s * 7, y, -7.4);
+    add(scene, B(10, 6.4, .04), glass, s * 7, 3.2, -7.4, false).receiveShadow = false;
+    for (let i = 0; i < 5; i++) add(scene, B(.16, 6.4, .13), frame, s * 12, 3.2, -7.4 + i * 3.4);
+    for (const y of [.1, 6.35]) add(scene, B(.16, .12, 13.6), frame, s * 12, y, -.6);
+  }
+  add(scene, B(4, 6.42, .5), wall, 0, 3.2, -7.4);
+
+  // Wall board with the real decisions
+  const col = {plan: '#63d3c0', wait: '#ffd06b', drop: '#ff8265'};
+  const board = paint(1024, 640, (g, w, h) => {
+    g.fillStyle = '#12100f'; g.fillRect(0, 0, w, h);
+    g.textAlign = 'center'; g.direction = 'rtl'; g.fillStyle = '#fbf3e8'; g.font = '800 92px Rubik,Arial'; g.fillText('חדר המסחר', w / 2, 112);
+    const s = data.stocks.slice(0, 8), n = 4;
+    s.forEach((k, i) => {
+      const x = 30 + (i % n) * 244, y = 165 + Math.floor(i / n) * 230;
+      g.fillStyle = '#2b2521'; g.fillRect(x, y, 230, 210);
+      g.direction = 'ltr'; g.fillStyle = '#fff'; g.font = '800 68px Rubik,Arial'; g.fillText(k.symbol, x + 115, y + 90, 210);
+      g.direction = 'rtl'; g.fillStyle = col[k.decision]; g.font = '500 46px Rubik,Arial'; g.fillText(k.decision === 'plan' ? 'תוכנית' : word[k.decision], x + 115, y + 165, 210);
+    });
+  });
+  add(scene, B(3.7, 2.35, .1), [frame, frame, frame, frame, new T.MeshBasicMaterial({map: board}), frame], 0, 4.8, -7.08);
+
+  // People
+  const skin = {head: '#f0b48a', news: '#c98a62', quant: '#f4c7a3', risk: '#8d5a3c', skeptic: '#eab896'};
+  const hair = {head: '#2a1b17', news: '#6b2a1c', quant: '#d99a3a', risk: '#1c1213', skeptic: '#b9b2c4'};
+  const man = (p, id, x, z, sit) => {
+    const g = new T.Group(), sh = mat(id === 'head' ? '#23222a' : hue[id]), sk = mat(skin[id]), pants = mat('#2b2d38'), y = sit ? .62 : 1;
+    g.position.set(x, 0, z); p.add(g);
+    for (const s of [-1, 1]) {
+      if (sit) { add(g, B(.19, .18, .55), pants, s * .13, .62, .25); add(g, B(.17, .55, .18), pants, s * .13, .3, .5); }
+      else add(g, B(.2, 1, .22), pants, s * .13, .5, 0);
+      const arm = add(g, B(.14, .58, .16), sh, s * .36, y + .36, .05); arm.rotation.z = s * .16; arm.rotation.x = sit ? -.5 : -.15;
+      add(g, new T.SphereGeometry(.085, 10, 8), sk, s * .41, y + (sit ? .12 : .06), sit ? .22 : .1);
+    }
+    add(g, C(.25, .22, .72, 12), sh, 0, y + .38, 0);
+    add(g, C(.08, .09, .12, 10), sk, 0, y + .78, 0);
+    add(g, new T.SphereGeometry(.215, 20, 16), sk, 0, y + 1, 0);
+    const h = add(g, new T.SphereGeometry(.235, 20, 12, 0, Math.PI * 2, 0, Math.PI * .5), mat(hair[id]), 0, y + 1.03, -.03); h.rotation.x = -.35;
+    const dark = mat('#17120f');
+    for (const s of [-1, 1]) {
+      add(g, new T.SphereGeometry(.026, 8, 8), dark, s * .08, y + 1.01, .2, false);
+      if (id === 'skeptic') add(g, new T.TorusGeometry(.062, .013, 8, 18), dark, s * .08, y + 1.01, .205, false);
+    }
+    if (id === 'head') { add(g, B(.17, .34, .02), mat('#fff'), 0, y + .56, .235); add(g, B(.055, .32, .02), mat('#c9332b'), 0, y + .54, .25); }
+    return g;
+  };
+  const chair = p => {
+    const k = mat('#1d1c1f');
+    add(p, B(.56, .1, .56), k, 0, .5, 0); add(p, B(.54, .75, .09), k, 0, .98, -.32);
+    add(p, C(.04, .04, .4, 8), k, 0, .28, 0);
+    for (let i = 0; i < 5; i++) { const l = add(p, B(.05, .05, .6), k, 0, .07, 0); l.rotation.y = i * Math.PI * .4; }
+  };
+
+  // Desks in an arc
+  const screen = c => new T.MeshBasicMaterial({map: paint(256, 160, (g, w, h) => {
+    g.fillStyle = '#0d1418'; g.fillRect(0, 0, w, h);
+    g.fillStyle = c; g.fillRect(10, 10, 70, 9); g.fillStyle = '#33444c'; for (let i = 0; i < 4; i++) g.fillRect(10, 44 + i * 28, w - 20, 1);
+    let v = 90; for (let i = 0; i < 19; i++) {
+      const n = Math.max(38, Math.min(138, v + (rnd() - .52) * 34)); g.fillStyle = n < v ? '#63d3c0' : '#ff8265';
+      g.fillRect(14 + i * 12.4, Math.min(v, n), 7, Math.max(3, Math.abs(v - n))); g.fillRect(17 + i * 12.4, Math.min(v, n) - 7, 1.5, Math.abs(v - n) + 14); v = n;
+    }
+  })});
+  const spots = {head: [0, 2.5, -1.35]}, arc = {news: -68, quant: -24, risk: 24, skeptic: 68}, lines = [];
+  for (const id in arc) {
+    const a = arc[id] * Math.PI / 180, g = new T.Group(), r = 5;
+    g.position.set(r * Math.sin(a), 0, -r * Math.cos(a) + .4); g.rotation.y = -a; scene.add(g);
+    const c = mat(hue[id]), top = mat('#ead2ae'), blk = mat('#1d1c1f');
+    add(g, B(2.7, .07, 1.05), top, 0, .95, -.1);
+    for (const s of [-1, 1]) add(g, B(.07, .92, .95), blk, s * 1.28, .46, -.1);
+    add(g, B(2.8, 1.1, .08), c, 0, 1.3, -.68);
+    for (const s of [-1, 1]) {
+      const p = new T.Group(); p.position.set(s * .66, 1.42, -.38); p.rotation.y = -s * .16; g.add(p);
+      add(p, B(1.16, .7, .05), [blk, blk, blk, blk, screen(hue[id]), blk], 0, .08, 0);
+      add(p, B(.07, .3, .05), blk, 0, -.34, -.03); add(p, B(.34, .03, .2), blk, 0, -.45, 0);
+    }
+    add(g, B(.7, .025, .22), blk, 0, 1, .16);
+    const seat = new T.Group(); seat.position.set(0, 0, 1.05); seat.rotation.y = a * .55; g.add(seat);
+    chair(seat); man(seat, id, 0, 0, true);
+    spots[id] = [g.position.x, 2.3, g.position.z];
+    const ln = add(scene, B(.07, .012, 1.35), new T.MeshBasicMaterial({color: lin(hue[id])}), 2.55 * Math.sin(a), .03, 1 - 2.55 * Math.cos(a), false); ln.rotation.y = -a;
+  }
+
+  // Round table with the odds of each stock
+  add(scene, C(2.75, 2.75, .02, 56), mat('#747c88'), 0, .015, 1, false);
+  add(scene, C(1.1, .9, .8, 40), mat('#f3efe9'), 0, .4, 1);
+  add(scene, C(1.5, 1.42, .12, 56), mat('#15161b', {roughness: .3}), 0, .86, 1);
+  const rim = add(scene, new T.TorusGeometry(1.46, .025, 8, 64), new T.MeshBasicMaterial({color: lin('#63d3c0')}), 0, .93, 1, false); rim.rotation.x = Math.PI / 2;
+  const holo = new T.Group(); holo.position.set(0, .94, 1); scene.add(holo);
+  const list = data.stocks.slice(0, 12), glow = c => new T.MeshBasicMaterial({color: lin(c), transparent: true, opacity: .85});
+  list.forEach((s, i) => {
+    const a = i / list.length * Math.PI * 2, p = new T.Group(); p.position.set(Math.cos(a) * .95, 0, Math.sin(a) * .95); p.rotation.y = -a + Math.PI / 2; holo.add(p);
+    [[s.target_first, '#63d3c0', -.09], [s.stop_first, '#ff8265', .09]].forEach(([v, c, x]) => { const h = Math.max(.02, v / 100); add(p, B(.14, h, .14), glow(c), x, h / 2, 0, false); });
+  });
+  man(scene, 'head', 0, -1.35, false);
+
+  // Plants, sofa, coffee table
+  const plant = (x, z, k) => {
+    add(scene, C(.42 * k, .32 * k, .8 * k, 14), mat('#f3efe9'), x, .4 * k, z);
+    for (let i = 0; i < 11; i++) add(scene, new T.IcosahedronGeometry((.3 + rnd() * .22) * k, 0), mat(['#4f9a35', '#6db544', '#3d7f2c'][i % 3], {flatShading: true}), x + (rnd() - .5) * .8 * k, (1.05 + rnd() * 1.25) * k, z + (rnd() - .5) * .8 * k);
+  };
+  plant(-2.9, -6.6, .95); plant(2.9, -6.6, .95); plant(-8.4, -5.6, 1.25); plant(8.4, -5.6, 1.25); plant(5.6, 4.7, .9); plant(-8.8, 3.6, 1.1);
+  const sofa = mat('#cfc6ba'), soft = mat('#e3dbd0');
+  for (const s of [-1, 1]) {
+    const g = new T.Group(); g.position.set(s * 7.6, 0, 3.4); g.rotation.y = -s * .75; scene.add(g);
+    add(g, B(2.8, .42, 1), sofa, 0, .3, 0); add(g, B(2.8, .6, .25), sofa, 0, .72, -.42);
+    for (const q of [-1, 1]) { add(g, B(.24, .3, 1), sofa, q * 1.3, .62, 0); add(g, B(1.15, .16, .72), soft, q * .59, .57, .08); }
+  }
+  // City and sea
+  const view = add(scene, new T.PlaneGeometry(220, 60), new T.MeshBasicMaterial(), 0, -12, -60, false); view.receiveShadow = false;
+  const homes = mat('#e9e6e1'), lamp = new T.MeshBasicMaterial({color: lin('#ffd98f')}), lights = new T.Group(); scene.add(lights);
+  for (let i = 0; i < 46; i++) {
+    const h = 4 + rnd() * 9, w = 2 + rnd() * 2.6, x = (rnd() - .5) * 74, z = -17 - rnd() * 15;
+    const b = add(scene, B(w, h, w), homes, x, -16 + h / 2, z, false); b.receiveShadow = false;
+    for (let j = 0; j < 7; j++) add(lights, B(.3, .4, .02), lamp, x + (rnd() - .5) * w * .7, -16 + h * (.3 + rnd() * .65), z + w / 2 + .02, false);
+  }
+
+  // Light by time of day
+  const hemi = new T.HemisphereLight('#fff', '#a08a72', .6), sun = new T.DirectionalLight('#fff', 1); scene.add(hemi, sun, sun.target);
+  sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+  Object.assign(sun.shadow.camera, {left: -13, right: 13, top: 12, bottom: -10, near: 1, far: 50});
+  const lampIn = [-4.5, 4.5].map(x => { const l = new T.PointLight('#ffc27a', 0, 16, 1.6); l.position.set(x, 4.4, .5); scene.add(l); return l; });
+  // sky top, sky bottom, sea far, sea near, sun colour, sun power, fill power, fill colour, sun position, indoor lamps, homes
+  const times = {
+    dawn: ['#7fa6cf', '#ffd2b0', '#6f9db5', '#3f718c', '#ffc795', 1.5, .95, '#ffeadb', [-11, 7, -9], .4, '#d9c3b5'],
+    day: ['#4d9fdd', '#cfeafa', '#2a86bd', '#14608f', '#fff4e2', 1.1, .8, '#ffffff', [7, 15, -8], 0, '#ece9e4'],
+    dusk: ['#5b4a86', '#ff9d63', '#a8647a', '#4d3d66', '#ffa468', 1.35, .75, '#ffd9c2', [11, 6, -9], .9, '#b98a7c'],
+    night: ['#0a1024', '#26335c', '#16264a', '#0a1328', '#8fa8ff', .35, .5, '#a9b6e8', [-7, 13, -8], 2.2, '#2a3047']
+  };
+  const setTime = k => {
+    const [a, b, s, deep, c, p, f, fc, pos, l, hc] = times[k];
+    scene.background = lin(a);
+    if (view.material.map) view.material.map.dispose();
+    view.material.map = paint(1024, 512, (g, w, h) => {
+      const q = g.createLinearGradient(0, 90, 0, 256), z = g.createLinearGradient(0, 256, 0, 400); q.addColorStop(0, a); q.addColorStop(1, b); z.addColorStop(0, s); z.addColorStop(1, deep);
+      g.fillStyle = q; g.fillRect(0, 0, w, 256); g.fillStyle = z; g.fillRect(0, 256, w, 256);
+      g.fillStyle = k === 'night' ? '#ffffff14' : '#ffffff8c'; seed = 11;
+      for (let i = 0; i < 16; i++) { const x = rnd() * w, y = 150 + rnd() * 75, r = 14 + rnd() * 26; g.beginPath(); g.ellipse(x, y, r * 1.7, r * .16, 0, 0, 7); g.ellipse(x + r * .5, y - 3, r, r * .2, 0, 0, 7); g.fill(); }
+      if (k === 'night') { g.fillStyle = '#fff'; for (let i = 0; i < 160; i++) g.fillRect(rnd() * w, 100 + rnd() * 140, 1, 1); }
+    });
+    view.material.needsUpdate = true;
+    homes.color.copy(lin(hc)); sun.color.copy(lin(c)); sun.intensity = p; hemi.intensity = f; hemi.color.copy(lin(fc)); sun.position.set(...pos);
+    lampIn.forEach(x => x.intensity = l); lights.visible = k === 'night' || k === 'dusk';
+    for (const t in times) $('t-' + t).setAttribute('aria-pressed', t === k);
+    try { localStorage.setItem('room-time', k); } catch {}
+    draw();
+  };
+
+  // Camera and labels
+  let turn = 0, W = 1, H = 1;
+  const v = new T.Vector3(), aim = new T.Vector3(0, 2, -1.9);
+  const tags = [...$('tags').children];
+  function draw() {
+    const vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * W / H), d = Math.max(6.1 / Math.tan(hf), 5.1 / Math.tan(vf)), e = .43;
+    cam.position.set(aim.x + d * Math.sin(turn) * Math.cos(e), aim.y + d * Math.sin(e), aim.z + d * Math.cos(turn) * Math.cos(e));
+    cam.lookAt(aim); gl.render(scene, cam);
+    const placed = [];
+    for (const t of tags.slice().sort((a, b) => (b.dataset.id === 'head') - (a.dataset.id === 'head'))) {
+      v.set(...spots[t.dataset.id]).project(cam);
+      const w = t.offsetWidth, h = t.offsetHeight;
+      const x = Math.max(4, Math.min(W - w - 4, (v.x + 1) / 2 * W - w / 2)); let y = (1 - v.y) / 2 * H - h;
+      for (let n = 0; n < 6; n++) { const hit = placed.find(q => x < q[0] + q[2] + 4 && x + w + 4 > q[0] && y < q[1] + q[3] + 4 && y + h + 4 > q[1]); if (!hit) break; y = hit[1] - h - 6; }
+      y = Math.max(8, y); placed.push([x, y, w, h]); t.style.transform = `translate(${x}px,${y}px)`;
+    }
+  }
+  const size = () => { W = box.clientWidth; H = box.clientHeight; gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); draw(); };
+  const ro = new ResizeObserver(size); ro.observe(box);
+  let from = null;
+  const cv = gl.domElement;
+  cv.addEventListener('pointerdown', e => { from = [e.clientX, turn]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (from) { turn = Math.max(-.75, Math.min(.75, from[1] - (e.clientX - from[0]) / W * 1.6)); draw(); } });
+  for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => from = null);
+  for (const t in times) $('t-' + t).onclick = () => setTime(t);
+  let saved; try { saved = localStorage.getItem('room-time'); } catch {}
+  const hr = new Date().getHours();
+  setTime(times[saved] ? saved : hr < 5 || hr >= 20 ? 'night' : hr < 8 ? 'dawn' : hr < 17 ? 'day' : 'dusk');
+  let seen = true, last = 0;
+  const io = new IntersectionObserver(e => seen = e[0].isIntersecting); io.observe(box);
+  if (!still) requestAnimationFrame(function go(t) {
+    if (seen && !document.hidden && t - last > 40) { holo.rotation.y += Math.min(.1, (t - last) / 1000) * .25; last = t; draw(); }
+    requestAnimationFrame(go);
+  });
+}
+
+fetch('room.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(async d => {
+  team = d.team;
+  $('head').textContent = d.headline; $('sub').textContent = d.summary; $('when').textContent = d.when;
+  $('team').innerHTML = team.map(t => `<li style="--c:${hue[t.id]}"><h3><i></i>${esc(t.name)}</h3><small>${esc(t.job)}</small><p>${esc(t.says)}</p></li>`).join('');
   $('list').innerHTML = d.stocks.map(stock).join('');
+  $('tags').innerHTML = team.map(t => `<button data-id="${esc(t.id)}" class="${esc(t.id)}" style="--c:${hue[t.id]}" aria-pressed="false"><b>${short[t.id]}</b><span>${esc(t.status || '')}</span></button>`).join('');
+  for (const b of $('tags').children) b.onclick = () => pick(b.dataset.id);
+  pick('head');
+  await Promise.race([Promise.all(['800 40px Rubik', '500 40px Rubik'].map(f => document.fonts.load(f, 'אבA'))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+  try { build(d); } catch (e) {
+    console.error(e); $('room').style.height = 'auto'; $('sky').remove(); $('tags').remove();
+    $('room').innerHTML = '<p class="in" style="color:#14110f;padding-block:20px">הדפדפן הזה לא מציג את החדר בתלת-ממד. כל התוצאות מופיעות למטה.</p>';
+  }
 }).catch(() => { $('sub').textContent = 'לא הצלחתי לטעון את תוצאות החדר. כדאי לרענן את העמוד.'; });
 }</script></body></html>

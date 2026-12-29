@@ -21,6 +21,8 @@ Work from the project folder that holds `trader/`.
 
 1. **Budget.** If `trader/config.json` is missing, ask for the budget and the
    max loss per trade and set it up with trader-budget. Never pick these alone.
+   To spread the money, set `max_position_pct` and `max_order_usd` to the most
+   the user wants in one stock.
 2. **Clock.** `python3 ~/.claude/skills/trader-alerts/alerts.py clock`. If the
    market is closed, or it is outside the entry window in the config, say so and
    stop. trader-scanner `daily` still works then.
@@ -28,6 +30,13 @@ Work from the project folder that holds `trader/`.
    `trader/watchlist.json` if it is an `orb` scan from today under 20 minutes
    old. If not, run `python3 ~/.claude/skills/trader-scanner/scan.py orb` in the
    background (about 5 minutes) and tell the user.
+   **Whole market.** When the user asks for the whole market, small stocks, or
+   says the scan is too narrow, use this instead of the lines above:
+   `scan.py orb --max-confirm 0` in the background (about 7 minutes), then
+   `room.py wide --small` (about a minute), then `room.py run` with the symbols it
+   suggests. Without `--max-confirm 0` only the 200 most traded breakouts are
+   checked. The scan skips stocks under $5 and stocks with missing bars; `small.txt`
+   adds 100 well-known volatile ones at any price. Tell the user the counts.
 4. **Board.** `python3 ${CLAUDE_SKILL_DIR}/room.py run --symbols A,B` or
    `room.py run --top 4`. Flags: `--stop or-mid|or-low|pct:X`, `--target 2R|1R`.
    If no stock got a plan, say so and stop: no agents needed.
@@ -59,6 +68,8 @@ Work from the project folder that holds `trader/`.
      "חדר המסחר"). If it exists, publish `room-page/room.json` to it as `room.json`
      with its slug and live version, so the link stays the same. If not, publish
      `index.html` and `room.json` as a new artifact with that title.
+   - The page is a 3D room. If its `index.html` is an older design, publish the new
+     one from `room-page/` too.
    - The page is a snapshot. Never call it live. Never put the results, the budget
      or the page link in a public repository.
 

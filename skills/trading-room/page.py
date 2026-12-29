@@ -6,6 +6,7 @@
 words.json, written by the head of the room after the decision:
   {"headline": "...", "summary": "...",
    "says": {"head": "...", "news": "...", "quant": "...", "risk": "...", "skeptic": "..."},
+   "status": {"head": "two or three words for the label above each agent", "news": "..."},
    "stocks": {"HUM": {"decision": "plan|wait|drop", "why": "..."}}}
 Every number on the page comes from trader/room/board.json, never from words.json.
 Writes room.json and a copy of page/index.html into the --out folder.
@@ -35,7 +36,7 @@ def main():
 
     stocks = []
     for r in board["stocks"]:
-        if not r.get("plan") or not r.get("sizing"):
+        if not r.get("plan") or not r.get("sizing") or r["status"] == "no_simulation":
             continue
         sym, plan = r["symbol"], r["plan"]
         said = words["stocks"].get(sym)
@@ -64,7 +65,8 @@ def main():
                 "כדי לרענן אותו, מבקשים מ-Claude להפעיל את החדר ולעדכן את העמוד."
                 % (ran.strftime("%d.%m.%Y"), ran.strftime("%H:%M"),
                    ran.astimezone(ZoneInfo("Asia/Jerusalem")).strftime("%H:%M")),
-        "team": [{"id": i, "name": n, "job": j, "says": words["says"][i]} for i, n, j in TEAM],
+        "team": [{"id": i, "name": n, "job": j, "says": words["says"][i],
+                  "status": words.get("status", {}).get(i, "")} for i, n, j in TEAM],
         "stocks": stocks}
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "room.json"), "w", encoding="utf-8") as fh:
